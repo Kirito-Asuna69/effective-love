@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine </title>
+  <style>
+    body {
+      background-color: #ffe6ec;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1 id="question">Est-ce que tu veux être ma valentine ? </h1>
+    <div id="buttons">
+      <button id="yesBtn">Oui</button>
+      <button id="noBtn">Non</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const question = document.getElementById("question");
+
+    let size = 18;
+    let messages = [
+      "Tu es sûr ?",
+      "babe sérieusement ",
+      "BABE!!!",
+      "Juste dit oui",
+      "SVP babe",
+      "Gwladys je t’aime donc dit oui", "Dit oui!",
+"Okay come on babe",
+"T'a bientot fini?", 
+"Bon bonne chance de dire non maintenant"
+    ];
+    let index = 0;
+
+    noBtn.addEventListener("click", () => {
+      // change text of no button
+      if (index < messages.length) {
+        noBtn.textContent = messages[index];
+        index++;
+      }
+
+      // make YES bigger
+      size += 10;
+      yesBtn.style.fontSize = size + "px";
+      yesBtn.style.padding = (10 + size/2) + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      question.textContent = "Merci d'avoir dit oui! Je t'aime, Bisous bebou!";
+      document.getElementById("buttons").style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
